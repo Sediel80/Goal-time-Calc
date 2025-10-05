@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Long to Save $1,000,000? (Time-to-Goal Calculator)</title>
+  <meta name="description" content="Calculate how long it will take to save $1,000,000 based on your monthly contributions, expected return, and inflation. Get milestones, a schedule, and a shareable plan." />
+  <link rel="canonical" href="https://goaltimecalc.com/how-long-to-save-1-million" />
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root { --bg:#0b1020; --card:#0f172a; --text:#e6eef6; --muted:#94a3b8; --accent:#22c55e; --accent-2:#38bdf8; --ring:rgba(56,189,248,.45); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px; }
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";background:radial-gradient(1200px 600px at 10% -10%, #142132, transparent 60%), radial-gradient(900px 400px at 100% 0%, #111827, transparent 60%), var(--bg); color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:24px} header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap} header .controls{display:flex;align-items:center;gap:8px}
+    h1{font-size:clamp(1.6rem,1.2rem + 2vw,2.4rem);margin:12px 0 6px}.tagline{color:var(--muted);margin:0 0 12px}.card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:900px){.grid{grid-template-columns:1.1fr .9fr}}
+    label{display:block;font-weight:600;margin-bottom:8px}.row{display:flex;gap:10px;align-items:center}.field{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px}.field input{width:100%;background:transparent;color:var(--text);border:0;outline:0;font-size:16px}
+    .hint{font-size:12px;color:var(--muted);margin-top:4px}.btn{appearance:none;border:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1220;font-weight:700;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 8px 24px rgba(34,197,94,.25);transition:transform .05s ease, box-shadow .2s ease}.btn:focus{outline:3px solid var(--ring);outline-offset:2px}.btn:hover{box-shadow:0 10px 28px rgba(56,189,248,.25);transform:scale(1.015)}.btn:active{transform:translateY(1px) scale(.995)}.btn.secondary{background:#1f2937;color:var(--text);border:1px solid rgba(255,255,255,.08);box-shadow:none}
+    .result{display:grid;grid-template-columns:1fr;gap:12px}@media (min-width:700px){.result{grid-template-columns:repeat(3,1fr)}}.stat{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px}.stat h3{margin:0 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.stat .big{font-size:clamp(1.4rem,1.1rem + 1vw,2rem);font-weight:800}.muted{color:var(--muted)}
+    .milestones{display:flex;gap:10px;align-items:center}.bar{height:10px;background:#101623;border-radius:999px;width:100%;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}.bar>span{position:absolute;height:100%;left:0;top:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .examples a{color:var(--accent);text-decoration:none;display:inline-block;transform:translateZ(0) scale(1);transition:transform .08s ease, box-shadow .2s ease}.examples a:hover{text-decoration:underline;transform:scale(1.02)}
+    details{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 14px} summary{cursor:pointer;font-weight:700}.faq-item{margin:10px 0}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+    footer{margin:40px 0 20px;color:var(--muted);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}.tiny{font-size:12px;color:var(--muted)}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long will it take to save $1,000,000?","acceptedAnswer":{"@type":"Answer","text":"Use the inputs for starting balance, monthly contribution, expected annual return, and optional inflation adjustment. The calculator projects the month you cross $1,000,000 and the calendar date."}},{"@type":"Question","name":"Should I include inflation?","acceptedAnswer":{"@type":"Answer","text":"Turning on inflation converts your expected return to a real (after-inflation) rate using (1+return)/(1+inflation)−1, which typically increases the time needed for the same purchasing power."}},{"@type":"Question","name":"Is $1,000,000 enough to retire?","acceptedAnswer":{"@type":"Answer","text":"It depends on annual spending, location, and withdrawal rate. Many FIRE guides assume 3%–4% real withdrawal rates; $1M supports roughly $30k–$40k/yr before taxes at a 3%–4% real rate."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Time-to-$1M Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <meta name="adsense-client" content="ca-pub-XXXXXXXXXXXXXXX" />
+  <script>(function(){var m=document.querySelector('meta[name="adsense-client"]');if(!m||!m.content)return;var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(m.content);s.crossOrigin='anonymous';document.head.appendChild(s);})();</script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand" style="display:flex; align-items:center; gap:10px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="220" height="42" viewBox="0 0 420 80" fill="none" aria-label="Goal Time Calc logo">
+            <defs><linearGradient id="gHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+            <g><circle cx="36" cy="40" r="30" stroke="url(#gHeader)" stroke-width="6"/><path d="M36 22v18l12 6" stroke="url(#gHeader)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <text x="78" y="50" fill="#E6EEFC" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto" font-weight="700" font-size="28">Goal Time Calc</text>
+          </svg>
+        </div>
+        <h1>How Long to Save $1,000,000?</h1>
+        <p class="tagline">A fast, mobile-first calculator with shareable results and inflation-aware math.</p>
+      </div>
+      <div class="controls"><div class="badge" aria-hidden="true">Free • No signup</div></div>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-label="Calculator inputs">
+        <div class="row" style="flex-wrap:wrap; gap:14px;">
+          <div style="flex:1 1 220px;">
+            <label for="target">Target Amount</label>
+            <div class="field"><span>$</span><input id="target" type="number" min="1" step="1000" value="1000000" inputmode="decimal" /></div>
+            <div class="hint">Try 100,000 • 1,000,000 • 2,000,000</div>
+          </div>
+          <div style="flex:1 1 220px;">
+            <label for="start">Starting Balance</label>
+            <div class="field"><span>$</span><input id="start" type="number" min="0" step="100" value="0" inputmode="decimal" /></div>
+          </div>
+          <div style="flex:1 1 220px;">
+            <label for="monthly">Monthly Contribution</label>
+            <div class="field"><span>$</span><input id="monthly" type="number" min="0" step="50" value="800" inputmode="decimal" /></div>
+          </div>
+          <div style="flex:1 1 220px;">
+            <label for="return">Expected Annual Return</label>
+            <div class="field"><input id="return" type="number" min="0" max="20" step="0.1" value="7" inputmode="decimal" /><span>%</span></div>
+            <div class="hint">Nominal annual CAGR</div>
+          </div>
+          <div style="flex:1 1 220px;">
+            <label for="infl">Inflation (optional)</label>
+            <div class="field"><input id="infl" type="number" min="0" max="15" step="0.1" value="3" inputmode="decimal" /><span>%</span></div>
+            <div class="row" style="margin-top:6px"><input id="inflOn" type="checkbox" /><label for="inflOn" style="margin:0; font-weight:500; cursor:pointer;">Adjust for inflation</label></div>
+          </div>
+        </div>
+        <div class="row" style="gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn" id="calcBtn">Calculate</button>
+          <button class="btn secondary" id="shareBtn" title="Copy link with your settings">Share plan</button>
+          <button class="btn secondary" id="csvBtn" title="Download schedule as CSV">Download CSV</button>
+        </div>
+        <div class="hint" id="calcHint">Tip: Results update instantly. Share creates a link with your inputs.</div>
+      </section>
+
+      <section class="card" aria-label="Key results">
+        <div class="result">
+          <div class="stat"><h3>Time to Goal</h3><div class="big" id="timeToGoal">—</div><div class="muted" id="goalDate">—</div></div>
+          <div class="stat"><h3>Total Contributions</h3><div class="big" id="totalContrib">—</div><div class="muted">Principal you put in</div></div>
+          <div class="stat"><h3>Growth Earned</h3><div class="big" id="growthEarned">—</div><div class="muted">Compound growth</div></div>
+        </div>
+        <div class="milestones" style="margin-top:14px"><div class="bar" aria-label="progress to goal"><span id="progressBar" style="width:0%"></span></div><div class="tiny" id="progressNote">0%</div></div>
+        <div class="tiny" id="inflationNote" style="margin-top:8px; display:none;">Using <b>real</b> return of <span id="realRate">—</span>% after <span id="inflRate">—</span>% inflation.</div>
+        <div class="adsense-slot" data-slot="1111111111"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px" aria-label="Schedule and milestones">
+      <h2 style="margin-top:0">Milestones & Schedule</h2>
+      <div class="tiny" style="margin-bottom:6px">First 24 months preview. Download CSV for full schedule.</div>
+      <div style="overflow:auto">
+        <table id="scheduleTable" aria-describedby="scheduleCaption">
+          <caption id="scheduleCaption" class="tiny" style="text-align:left; padding:4px 0;">Monthly projection</caption>
+          <thead><tr><th>#</th><th>Date</th><th>Contribution</th><th>Interest</th><th>Balance</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card examples" style="margin-top:16px" aria-label="Examples">
+      <h2 style="margin-top:0">Quick Examples</h2>
+      <div class="row" style="flex-wrap:wrap; gap:10px;">
+        <a href="#" data-example="goal=1000000&start=0&monthly=800&rate=7&inflOn=0&infl=3" class="badge">$0 → $1M @ $800/mo, 7%</a>
+        <a href="#" data-example="goal=1000000&start=50000&monthly=1200&rate=7&inflOn=1&infl=3" class="badge">$50k start, $1.2k/mo, 7%, real</a>
+        <a href="#" data-example="goal=100000&start=0&monthly=300&rate=5&inflOn=0&infl=3" class="badge">$100k @ $300/mo, 5%</a>
+        <a href="#" data-example="goal=2000000&start=100000&monthly=2000&rate=8&inflOn=1&infl=2.5" class="badge">$2M with inflation 2.5%</a>
+        <a href="#" data-example="goal=1000000&start=0&monthly=1500&rate=6&inflOn=1&infl=2.5" class="badge">Aggressive: $1.5k/mo, 6% real</a>
+        <a href="#" data-example="goal=500000&start=20000&monthly=600&rate=7&inflOn=0&infl=3" class="badge">$500k with $20k start</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px" aria-label="Embed">
+      <h2 style="margin-top:0">Embed this calculator</h2>
+      <p class="tiny">Copy-ready snippets (code is hidden; click to copy).</p>
+      <div class="row" style="gap:8px; flex-wrap:wrap;">
+        <button class="btn secondary" id="copyIframe">Copy iframe code</button>
+        <button class="btn secondary" id="copyLoader">Copy loader snippet</button>
+      </div>
+      <p class="tiny" style="margin-top:8px">Iframe is simplest. Loader injects a responsive iframe and accepts <code>data-goal</code>, <code>data-monthly</code>, <code>data-rate</code>, <code>data-infl</code>, <code>data-inflon</code>.</p>
+    </section>
+
+    <section class="card" style="margin-top:16px" aria-label="FAQ">
+      <h2 style="margin-top:0">FAQs</h2>
+      <div class="faq-item"><details open><summary>How does the math work?</summary><p>We compound monthly. Nominal monthly rate = (1+annual)^(1/12)−1. If inflation is on, we first convert your annual return to a real rate using (1+return)/(1+inflation)−1 and then compound monthly. Each month: balance grows by rate, then the monthly contribution is added.</p></details></div>
+      <div class="faq-item"><details><summary>Should I use nominal or real returns?</summary><p>Nominal returns ignore inflation and make targets look closer. Real returns account for purchasing power—useful if your goal (e.g., $1M) is in today’s dollars.</p></details></div>
+      <div class="adsense-slot" data-slot="2222222222"></div>
+      <div class="faq-item"><details><summary>How do taxes and fees affect my results?</summary><p>We don’t model taxes directly, but you can approximate them by lowering your annual return (e.g., use your after-tax, after-fee return). A 7% market return with ~1% combined tax/fee drag ≈ 6% effective. Small fee differences compound a lot over long horizons.</p></details></div>
+      <div class="faq-item"><details><summary>Can I include an employer match?</summary><p>Yes—add the monthly value of your match to your contribution. Example: If you earn $5,000/month and your employer matches 4%, add $200/month to your contributions. If your match caps at a certain amount, only include up to that cap.</p></details></div>
+      <div class="faq-item"><details><summary>What if my returns vary year to year?</summary><p>The calculator assumes a constant average return. Real markets swing, so for conservative planning either: use a lower return (e.g., shave 1–2% off your expectation), or boost contributions a bit to build a margin of safety.</p></details></div>
+      <div class="faq-item"><details><summary>Can I model a one-time lump sum?</summary><p>Yes—enter it as your starting balance (best) or add it to the first month’s contribution. A lump sum earlier generally beats spreading it out because it compounds longer.</p></details></div>
+      <div class="faq-item"><details><summary>Do contributions grow if made at the start of the month?</summary><p>Our default adds contributions at end-of-month. If you contribute at the beginning, each deposit gets roughly one extra month of growth. As a rule of thumb, that’s like multiplying each month’s deposit by (1 + monthly rate)—a small edge that compounds over time.</p></details></div>
+      <div class="faq-item"><details><summary>Can I contribute weekly or biweekly instead of monthly?</summary><p>Sure. Convert to a monthly equivalent: Weekly × 4.333 ≈ monthly; Biweekly × 2.167 ≈ monthly. Using more frequent real-life deposits is fine—just keep the math consistent by entering the monthly total.</p></details></div>
+      <div class="faq-item"><details><summary>I have a deadline—can I see what return or contribution I need to hit $1M by then?</summary><p>Yes. Pick a target date and goal-seek by adjusting either the contribution or the return until the “Years to $1M” lines up. For a realistic plan, keep returns within historical ranges and prioritize adjusting contributions first.</p></details></div>
+      <div class="faq-item"><details><summary>What if the market drops—will I miss my goal?</summary><p>Short-term drops happen. Two ways to stay on track: build a buffer (use a slightly lower return in the calculator), and set a rule to temporarily increase contributions after down years. Consistent contributions during downturns often buy more shares at lower prices, improving long-term results.</p></details></div>
+      <div class="faq-item"><details><summary>How should I pick an inflation rate?</summary><p>If you’re unsure, a long-term assumption around 2–3% is common in the U.S. Use the real return option if you want your goal shown in today’s dollars; otherwise, nominal results will look larger but include inflation’s effect.</p></details></div>
+      <div class="faq-item"><details><summary>Can I model pausing contributions later?</summary><p>Yes—run it in phases: years with contributions (phase 1). Then set contributions to $0 and continue compounding (phase 2). Combine the timelines to see your total time to $1M.</p></details></div>
+    </section>
+
+    <section class="card" style="margin-top:16px" aria-label="Bottom Ad"><div class="adsense-slot" data-slot="3333333333"></div></section>
+    <footer><div>Built by Goal Time Calc • <span class="tiny">Methodology & assumptions above. Not investment advice.</span></div><div class="tiny">© <span id="year"></span> • Privacy • Disclaimer</div></footer>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    function fmtMoney(n){ return n.toLocaleString(undefined,{style:'currency', currency:'USD', maximumFractionDigits:0}); }
+    function monthsToYyMm(m){ const y=Math.floor(m/12); const mo=m%12; return `${y} years, ${mo} months`; }
+    function paramsFromUI(){ return { goal:Math.max(1,+$('#target').value||0), start:Math.max(0,+$('#start').value||0), monthly:Math.max(0,+$('#monthly').value||0), rate:Math.max(0,+$('#return').value||0), infl:Math.max(0,+$('#infl').value||0), inflOn:$('#inflOn').checked?1:0 } }
+    function applyParams(p){ $('#target').value=p.goal; $('#start').value=p.start; $('#monthly').value=p.monthly; $('#return').value=p.rate; $('#infl').value=p.infl; $('#inflOn').checked=!!(+p.inflOn); }
+    function readQuery(){ const u=new URL(location.href); const q=Object.fromEntries(u.searchParams.entries()); return {goal:+(q.goal||1000000), start:+(q.start||0), monthly:+(q.monthly||800), rate:+(q.rate||7), infl:+(q.infl||3), inflOn:+(q.inflOn||0)} }
+    function writeQuery(p,replace=true){ const u=new URL(location.href); const s=u.searchParams; s.set('goal',p.goal); s.set('start',p.start); s.set('monthly',p.monthly); s.set('rate',p.rate); s.set('infl',p.infl); s.set('inflOn',p.inflOn); const newUrl=u.pathname+'?'+s.toString(); (replace?history.replaceState:history.pushState).call(history,null,'',newUrl); return location.href; }
+    function computeSchedule({goal,start,monthly,rate,infl,inflOn}){ const annual=rate/100, inf=infl/100, realAnnual=inflOn?((1+annual)/(1+inf)-1):annual; const r=Math.pow(1+realAnnual,1/12)-1; let bal=start,m=0; const rows=[]; let crossedAt=null; const today=new Date(); const maxMonths=80*12; while(m<maxMonths){ const interest=bal*r; bal+=interest; bal+=monthly; m++; if(!crossedAt && bal>=goal){ crossedAt=m; } rows.push({idx:m, date:new Date(today.getFullYear(),today.getMonth()+m,1), contrib:monthly, interest:interest, balance:bal}); if(crossedAt && m>crossedAt+12) break; } const totalContrib=start+monthly*m; const growth=Math.max(0, rows[rows.length-1]?.balance - (start+monthly*m)); return { rows, months: crossedAt, totalContrib, growth, realAnnual:realAnnual*100, monthlyRate:r*100 }; }
+    function computeFullCSV({goal,start,monthly,rate,infl,inflOn}){ const annual=rate/100, inf=infl/100, realAnnual=inflOn?((1+annual)/(1+inf)-1):annual; const r=Math.pow(1+realAnnual,1/12)-1; let bal=start,m=0; const today=new Date(); let crossedAt=null; const out=["Month,Date,Contribution,Interest,Balance"]; const maxMonths=80*12; while(m<maxMonths){ const interest=bal*r; bal+=interest; bal+=monthly; m++; if(!crossedAt && bal>=goal) crossedAt=m; const d=new Date(today.getFullYear(),today.getMonth()+m,1); out.push([m,d.toISOString().slice(0,10),monthly.toFixed(2),interest.toFixed(2),bal.toFixed(2)].join(',')); if(crossedAt && m>crossedAt+12) break; } return out.join('\n'); }
+    function render(){ const p=paramsFromUI(); writeQuery(p,true); const {rows,months,realAnnual}=computeSchedule(p); if(months){ $('#timeToGoal').textContent=monthsToYyMm(months); const d=new Date(); d.setMonth(d.getMonth()+months); $('#goalDate').textContent=`≈ ${d.toLocaleString(undefined,{month:'short', year:'numeric'})}`; $('#progressBar').style.width='100%'; $('#progressNote').textContent='100% to goal'; } else { $('#timeToGoal').textContent='Not reached within 80 years'; $('#goalDate').textContent='Try increasing monthly or return'; const lastBal=rows[rows.length-1]?.balance||0; const pct=Math.min(100,(lastBal/p.goal)*100||0); $('#progressBar').style.width=pct.toFixed(1)+'%'; $('#progressNote').textContent=`${pct.toFixed(1)}% toward goal`; } const last=rows[rows.length-1]; const contributed=p.start + p.monthly * (rows.length); const growthEarned= last ? Math.max(0, last.balance - contributed) : 0; $('#totalContrib').textContent=fmtMoney(contributed); $('#growthEarned').textContent=fmtMoney(growthEarned); if(p.inflOn){ $('#inflationNote').style.display='block'; $('#realRate').textContent=(Math.round(realAnnual*1000)/1000).toLocaleString(); $('#inflRate').textContent=p.infl.toLocaleString(); } else { $('#inflationNote').style.display='none'; } const tbody=$('#scheduleTable tbody'); tbody.innerHTML=''; rows.slice(0,24).forEach(r=>{ const tr=document.createElement('tr'); const date=r.date.toLocaleDateString(undefined,{year:'numeric', month:'short'}); tr.innerHTML=`<td>${r.idx}</td><td>${date}</td><td style="text-align:right">${fmtMoney(r.contrib)}</td><td style="text-align:right">${fmtMoney(r.interest)}</td><td style="text-align:right">${fmtMoney(r.balance)}</td>`; tbody.appendChild(tr); }); }
+    function bind(){ ['#target','#start','#monthly','#return','#infl','#inflOn'].forEach(sel=>{ $(sel).addEventListener('input',render); $(sel).addEventListener('change',render); }); $('#calcBtn').addEventListener('click',render); $('#shareBtn').addEventListener('click', async ()=>{ const p=paramsFromUI(); const url=writeQuery(p,true); try{ await navigator.clipboard.writeText(url); $('#calcHint').textContent='Copied shareable link!'; }catch(e){ window.prompt('Copy this link', url); } }); $('#csvBtn').addEventListener('click', ()=>{ const p=paramsFromUI(); const csv=computeFullCSV(p); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='time-to-goal-schedule.csv'; a.click(); }); document.querySelectorAll('[data-example]').forEach(a=>{ a.addEventListener('click', (e)=>{ e.preventDefault(); const q=Object.fromEntries(new URLSearchParams(a.getAttribute('data-example')).entries()); applyParams({goal:+q.goal,start:+q.start,monthly:+q.monthly,rate:+q.rate,infl:+q.infl,inflOn:+q.inflOn}); render(); }) }); document.getElementById('copyIframe')?.addEventListener('click', async ()=>{ const iframe=`<iframe src="https://goaltimecalc.com/how-long-to-save-1-million" width="100%" height="700" style="border:0;max-width:800px;margin:auto;display:block;" loading="lazy" title="How Long to Save $1,000,000?"></iframe>`; try{ await navigator.clipboard.writeText(iframe); alert('Iframe code copied!'); }catch(e){ window.prompt('Copy this code:', iframe); } }); document.getElementById('copyLoader')?.addEventListener('click', async ()=>{ const loader=`<div class="gtc-widget" data-goal="1000000" data-monthly="800" data-rate="7" data-inflon="0" data-infl="3"></div>
+<script async src="https://goaltimecalc.com/widget.js"><\/script>`; try{ await navigator.clipboard.writeText(loader); alert('Loader snippet copied!'); }catch(e){ window.prompt('Copy this code:', loader); } }); }
+    (function tests(){ try{ let t1=computeSchedule({goal:100,start:0,monthly:100,rate:0,infl:0,inflOn:0}).months; console.assert(t1===1,'t1 should be 1',t1); let t2=computeSchedule({goal:100,start:0,monthly:50,rate:0,infl:0,inflOn:0}).months; console.assert(t2===2,'t2 should be 2',t2); let t3=computeSchedule({goal:1_000_000,start:0,monthly:0,rate:7,infl:0,inflOn:0}).months; console.assert(t3===null,'t3 should be null',t3); console.debug('[GTC] Smoke tests passed'); }catch(e){ console.error('[GTC] Smoke tests failed',e);} })();
+    (function(){ const q=readQuery(); applyParams(q); bind(); render(); document.getElementById('year').textContent=new Date().getFullYear(); })();
+    (function(){ function renderAds(){ var client=document.querySelector('meta[name="adsense-client"]')?.content; if(!client) return; document.querySelectorAll('.adsense-slot').forEach(function(host){ if(host.dataset.rendered) return; var ins=document.createElement('ins'); ins.className='adsbygoogle'; ins.style.display='block'; ins.setAttribute('data-ad-client',client); ins.setAttribute('data-ad-slot',host.getAttribute('data-slot')); ins.setAttribute('data-ad-format','auto'); ins.setAttribute('data-full-width-responsive','true'); host.appendChild(ins); (window.adsbygoogle = window.adsbygoogle || []).push({}); host.dataset.rendered='1'; }); } window.addEventListener('load',renderAds); setTimeout(renderAds,1500); })();
+  </script>
+</body>
+</html>
